@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Find your room and floor for the Dhaka Utsob 2027 exams."
+    />
+    <meta name="theme-color" content="#f6f8f5" />
+    <title>Dhaka Utsob 2027 · Seat Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Dhaka Utsob 2027 home">
+          <span class="brand-mark" aria-hidden="true">DU</span>
+          <span class="brand-name">Dhaka Utsob <span>2027</span></span>
+        </a>
+        <span class="edition-tag"><span class="status-dot"></span> Official seat plan</span>
+      </header>
+
+      <section class="finder-card" aria-labelledby="page-title">
+        <div class="intro">
+          <span class="eyebrow"><span class="eyebrow-line"></span> EXAM DAY, MADE EASIER</span>
+          <h1 id="page-title">Find your <span>seat.</span></h1>
+          <p class="intro-copy">
+            Enter your student ID to find your exam room and floor.
+            <span class="bengali" lang="bn">আপনার আসন খুঁজে নিন</span>
+          </p>
+        </div>
+
+        <form id="seat-search" novalidate>
+          <fieldset class="category-fieldset">
+            <legend>Choose your exam category</legend>
+            <div class="category-grid">
+              <button class="category-option selected" type="button" data-category="primary" aria-pressed="true">
+                <span class="category-icon" aria-hidden="true">01</span>
+                <span class="category-label">Primary <span lang="bn">প্রাইমারি</span></span>
+                <span class="category-check" aria-hidden="true">✓</span>
+              </button>
+              <button class="category-option" type="button" data-category="secondary" aria-pressed="false">
+                <span class="category-icon" aria-hidden="true">02</span>
+                <span class="category-label">Secondary <span lang="bn">সেকেন্ডারি</span></span>
+                <span class="category-check" aria-hidden="true">✓</span>
+              </button>
+              <button class="category-option" type="button" data-category="junior" aria-pressed="false">
+                <span class="category-icon" aria-hidden="true">03</span>
+                <span class="category-label">Junior <span lang="bn">জুনিয়র</span></span>
+                <span class="category-check" aria-hidden="true">✓</span>
+              </button>
+              <button class="category-option" type="button" data-category="higher" aria-pressed="false">
+                <span class="category-icon" aria-hidden="true">04</span>
+                <span class="category-label">Higher Secondary <span lang="bn">হায়ার সেকেন্ডারি</span></span>
+                <span class="category-check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <label class="input-label" for="student-id">Student ID</label>
+          <div class="input-row">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3.75" y="5.25" width="16.5" height="13.5" rx="2.5" />
+                <circle cx="9" cy="11" r="2" />
+                <path d="M6.25 16c.55-1.2 1.48-1.8 2.75-1.8s2.2.6 2.75 1.8M14 10h3.25M14 13h3.25" />
+              </svg>
+            </span>
+            <input
+              id="student-id"
+              name="studentId"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="e.g. 116447 or 25001053"
+              aria-describedby="id-hint result-message"
+              required
+            />
+            <button class="search-button" type="submit">
+              Find my seat
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p class="input-hint" id="id-hint">Enter the numeric ID printed on your registration.</p>
+        </form>
+
+        <section class="result-panel" id="result-panel" aria-live="polite" aria-atomic="true">
+          <div class="result-placeholder" id="result-placeholder">
+            <span class="placeholder-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                <circle cx="12" cy="10" r="2.25" />
+              </svg>
+            </span>
+            <span>Your room details will appear here</span>
+          </div>
+          <div class="result-content" id="result-content" hidden></div>
+        </section>
+        <p class="form-message" id="result-message" role="status"></p>
+      </section>
+
+      <footer class="page-footer">
+        <span>Dhaka Utsob 2027 <span class="footer-separator">·</span> Seat plan</span>
+        <span>Check your category and ID before exam day.</span>
+      </footer>
+    </main>
+  </body>
+</html>
